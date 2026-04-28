@@ -1,0 +1,9 @@
+.ublist .ublist-filters { margin: 1em 0; padding: .8em; background: #fff; border: 1px solid #ddd; display: flex; gap: .8em; flex-wrap: wrap; align-items: center; }
+.ublist .ublist-filters label { display: flex; flex-direction: column; font-size: 11px; color: #555; }
+.ublist .ublist-filters input[type="text"], .ublist .ublist-filters input[type="date"] { min-width: 160px; }
+.ublist .ublist-count { margin-left: auto; color: #555; }
+.ublist code { background: #f6f7f7; padding: 1px 4px; border-radius: 3px; }
+.ublist .ublist-permanent { color: #1d7e2f; font-weight: 600; }
+.ublist .ublist-expired { color: #b32d2e; font-weight: 600; }
+.ublist .ublist-add-rule { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; padding: 1em; background: #fff; border: 1px solid #ddd; }
+.ublist .ublist-add-rule label { display: flex; flex-direction: column; font-size: 11px; color: #555; }
