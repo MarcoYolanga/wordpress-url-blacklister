@@ -10,7 +10,7 @@ $paged    = max( 1, isset( $_GET['paged'] ) ? (int) $_GET['paged'] : 1 );
 $per_page = 100;
 $offset   = ( $paged - 1 ) * $per_page;
 
-$where  = [ "type = 'ip'" ];
+$where  = [ "type = 'ip'", "pattern NOT LIKE '%*%'", "pattern NOT LIKE '%?%'" ];
 $params = [];
 if ( $show === 'active' ) {
 	$where[] = '(expires_at IS NULL OR expires_at > NOW())';
@@ -34,9 +34,9 @@ $total_pg = max( 1, (int) ceil( $total / $per_page ) );
 
 $counts = $wpdb->get_row(
 	"SELECT
-		SUM(CASE WHEN type='ip' AND (expires_at IS NULL OR expires_at > NOW()) THEN 1 ELSE 0 END) AS active,
-		SUM(CASE WHEN type='ip' AND expires_at IS NOT NULL AND expires_at <= NOW() THEN 1 ELSE 0 END) AS expired,
-		SUM(CASE WHEN type='ip' THEN 1 ELSE 0 END) AS total
+		SUM(CASE WHEN type='ip' AND pattern NOT LIKE '%*%' AND pattern NOT LIKE '%?%' AND (expires_at IS NULL OR expires_at > NOW()) THEN 1 ELSE 0 END) AS active,
+		SUM(CASE WHEN type='ip' AND pattern NOT LIKE '%*%' AND pattern NOT LIKE '%?%' AND expires_at IS NOT NULL AND expires_at <= NOW() THEN 1 ELSE 0 END) AS expired,
+		SUM(CASE WHEN type='ip' AND pattern NOT LIKE '%*%' AND pattern NOT LIKE '%?%' THEN 1 ELSE 0 END) AS total
 	 FROM $table"
 );
 ?>
@@ -71,7 +71,7 @@ $counts = $wpdb->get_row(
 			<thead>
 				<tr>
 					<td class="check-column"><input type="checkbox" onclick="document.querySelectorAll('input[name=\'ids[]\']').forEach(c=>c.checked=this.checked)"></td>
-					<th>IP / Pattern</th>
+					<th>IP</th>
 					<th>Nota</th>
 					<th>Hits</th>
 					<th>Creata</th>
@@ -81,7 +81,7 @@ $counts = $wpdb->get_row(
 			</thead>
 			<tbody>
 			<?php if ( empty( $rows ) ) : ?>
-				<tr><td colspan="7">Nessun IP in blacklist.</td></tr>
+				<tr><td colspan="7">Nessun IP in blacklist. I pattern con wildcard sono visibili nella pagina <a href="<?php echo esc_url( admin_url( 'admin.php?page=url-blacklister-rules' ) ); ?>">Regole</a>.</td></tr>
 			<?php else : foreach ( $rows as $r ) : ?>
 				<tr>
 					<th class="check-column"><input type="checkbox" name="ids[]" value="<?php echo (int) $r->id; ?>"></th>
